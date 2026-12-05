@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Lumina architecture</title>
+<desc id="d">A tablet running the Lumina UI is connected to the Lumina backend through a single WebSocket. Only the backend connects to the source systems: Vikunja, openHAB, Grafana, iCal calendars, Open-Meteo, Tibber and MQTT.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4338ca"/></marker></defs>
+<rect x="0" y="0" width="1200" height="640" rx="16" fill="#ffffff" stroke="none" stroke-width="0" />
+<text x="190" y="150" font-size="18" font-weight="600" fill="#1f2937" text-anchor="middle">Wall-mounted tablet</text>
+<rect x="20" y="170" width="340" height="240" rx="22" fill="#111827" stroke="#111827" stroke-width="1.5" />
+<rect x="34" y="184" width="312" height="212" rx="8" fill="#1e293b" stroke="#1e293b" stroke-width="1.5" />
+<rect x="44" y="194" width="86" height="48" rx="6" fill="#334155" stroke="#475569" stroke-width="1" />
+<text x="87.0" y="222.0" font-size="12" font-weight="400" fill="#e2e8f0" text-anchor="middle">Clock</text>
+<rect x="44" y="250" width="86" height="136" rx="6" fill="#334155" stroke="#475569" stroke-width="1" />
+<text x="87.0" y="322.0" font-size="12" font-weight="400" fill="#e2e8f0" text-anchor="middle">Weather</text>
+<rect x="138" y="194" width="100" height="192" rx="6" fill="#334155" stroke="#475569" stroke-width="1" />
+<text x="188.0" y="294.0" font-size="12" font-weight="400" fill="#e2e8f0" text-anchor="middle">Calendar</text>
+<rect x="246" y="194" width="90" height="92" rx="6" fill="#334155" stroke="#475569" stroke-width="1" />
+<text x="291.0" y="244.0" font-size="12" font-weight="400" fill="#e2e8f0" text-anchor="middle">Tasks</text>
+<rect x="246" y="294" width="90" height="92" rx="6" fill="#334155" stroke="#475569" stroke-width="1" />
+<text x="291.0" y="344.0" font-size="12" font-weight="400" fill="#e2e8f0" text-anchor="middle">House</text>
+<text x="190" y="436" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">Browser: Svelte 5 single-page app</text>
+<text x="190" y="456" font-size="13" font-weight="400" fill="#64748b" text-anchor="middle">draws every widget natively (no iFrames)</text>
+<line x1="372" y1="290" x2="508" y2="290" stroke="#4338ca" stroke-width="8" marker-start="url(#w)" marker-end="url(#w)"/>
+<text x="440" y="252" font-size="16" font-weight="700" fill="#4338ca" text-anchor="middle">one WebSocket</text>
+<text x="440" y="272" font-size="14" font-weight="400" fill="#4338ca" text-anchor="middle">/ws</text>
+<text x="440" y="320" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">← config, live data</text>
+<text x="440" y="339" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">actions →</text>
+<rect x="520" y="60" width="270" height="520" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2" />
+<text x="655" y="94" font-size="18" font-weight="700" fill="#312e81" text-anchor="middle">Lumina backend</text>
+<text x="655" y="115" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">one Go binary / container</text>
+<rect x="536" y="134" width="238" height="60" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="655" y="159" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">WebSocket hub</text>
+<text x="655" y="179" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">subscriptions, snapshots, updates</text>
+<rect x="536" y="206" width="238" height="60" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="655" y="231" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">Widget providers</text>
+<text x="655" y="251" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">poll, stream, run actions</text>
+<rect x="536" y="278" width="238" height="60" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="655" y="303" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">History store</text>
+<text x="655" y="323" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">in memory, for charts</text>
+<rect x="536" y="350" width="238" height="60" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="655" y="375" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">YAML config</text>
+<text x="655" y="395" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">secrets stay in connections</text>
+<rect x="536" y="422" width="238" height="60" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="655" y="447" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">Embedded web app</text>
+<text x="655" y="467" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">served to the tablet over HTTP</text>
+<rect x="536" y="494" width="238" height="60" rx="8" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="655" y="519" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">REST endpoints</text>
+<text x="655" y="539" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">alerts, Vikunja webhook</text>
+<text x="1060" y="40" font-size="18" font-weight="600" fill="#1f2937" text-anchor="middle">Source systems</text>
+<rect x="940" y="56" width="240" height="62" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+<text x="1060" y="83" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Vikunja</text>
+<text x="1060" y="103" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">tasks</text>
+<line x1="796" y1="87" x2="934" y2="87" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)" marker-start="url(#m)"/>
+<text x="865" y="79" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">REST + webhook</text>
+<rect x="940" y="136" width="240" height="62" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+<text x="1060" y="163" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">openHAB</text>
+<text x="1060" y="183" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">sitemap, items</text>
+<line x1="796" y1="167" x2="934" y2="167" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)" marker-start="url(#m)"/>
+<text x="865" y="159" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">REST + event stream</text>
+<rect x="940" y="216" width="240" height="62" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+<text x="1060" y="243" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Grafana</text>
+<text x="1060" y="263" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">dashboard panels</text>
+<line x1="796" y1="247" x2="934" y2="247" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="865" y="239" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">query API</text>
+<rect x="940" y="296" width="240" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="1060" y="323" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Calendars</text>
+<text x="1060" y="343" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">iCal feeds</text>
+<line x1="796" y1="327" x2="934" y2="327" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="865" y="319" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">HTTP</text>
+<rect x="940" y="376" width="240" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="1060" y="403" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Open-Meteo</text>
+<text x="1060" y="423" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">weather</text>
+<line x1="796" y1="407" x2="934" y2="407" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="865" y="399" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">HTTP</text>
+<rect x="940" y="456" width="240" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="1060" y="483" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">Tibber</text>
+<text x="1060" y="503" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">electricity prices</text>
+<line x1="796" y1="487" x2="934" y2="487" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="865" y="479" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">Data API</text>
+<rect x="940" y="536" width="240" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="1060" y="563" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">MQTT broker</text>
+<text x="1060" y="583" font-size="12" font-weight="400" fill="#64748b" text-anchor="middle">topic values</text>
+<line x1="796" y1="567" x2="934" y2="567" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="865" y="559" font-size="12" font-weight="400" fill="#475569" text-anchor="middle">subscribe</text>
+<text x="20" y="620" font-size="13" font-weight="400" fill="#475569" text-anchor="start">The tablet talks only to Lumina. Tokens and passwords never reach the browser.</text>
+</svg>

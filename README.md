@@ -2,6 +2,20 @@
 
 A self-hosted, responsive home dashboard for a wall-mounted tablet. A Go backend polls your services and pushes live updates over one WebSocket to a lightweight Svelte frontend. Everything is rendered natively (no iFrames), via widgets.
 
+![Lumina home page in dark mode: clock, weather, calendar, tasks and house controls (card style holo-dark, background dusk)](docs/images/screenshots/home-dark-holo.png)
+
+| Light: `flat` cards, `meadow` background | Dark: `holo` cards, `aurora` background (Grafana page) |
+| --- | --- |
+| ![Lumina home page in light mode](docs/images/screenshots/home-light-flat.png) | ![Lumina page with Grafana chart, gauge and stat](docs/images/screenshots/analysis-dark-holo.png) |
+
+The screenshots show the [demo](#demo) with its sample data (German locale). Card style and background pictures are set in the config, see [Card style](#card-style) and [Background picture](#background-picture).
+
+### Architecture
+
+The tablet talks only to the Lumina backend, over a single WebSocket that carries the configuration, all live data and all actions. The backend alone connects to your source systems.
+
+![Architecture: tablet UI, one WebSocket, Lumina backend, and its connections to Vikunja, openHAB, Grafana and other sources](docs/images/architecture.svg)
+
 - Widgets and their configuration: [WIDGETS.md](WIDGETS.md)
 - Urgent alerts via REST (overlay with optional confirm button): [docs/alerts.md](docs/alerts.md)
 - Requirements: [docs/requirements.md](docs/requirements.md)
