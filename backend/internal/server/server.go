@@ -90,6 +90,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/alerts", s.triggerAlert)
 	mux.HandleFunc("DELETE /api/alerts/{id}", s.dismissAlert)
 	mux.HandleFunc("POST /api/webhooks/vikunja/{connection}", s.vikunjaWebhook)
+	mux.HandleFunc("/api/webhooks/", s.webhookMiss)
 	mux.HandleFunc("GET /backgrounds/{variant}", s.serveBackground)
 	mux.Handle("/", s.static())
 	return mux

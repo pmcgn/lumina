@@ -178,7 +178,7 @@ Every event (task created, updated, done, deleted, ...) only means "something ch
 - **Consistent.** The list always comes from the same full fetch, with your filters, sorting and `limit` applied. A task can never show up twice, a missed, duplicated or reordered webhook does no harm, and the regular poll remains the safety net if Vikunja or the network drops a delivery (Vikunja does not retry failed deliveries).
 - **Safe by default.** The receiver cannot change anything; at worst someone triggers an extra fetch (at most one per second per widget).
 
-Setup in Vikunja: create a webhook (project: *Webhooks*, or in your user settings), choose the events you care about and set the target URL to `http://<lumina host>:8080/api/webhooks/vikunja/vikunja` (the last part is the name of the connection in `connections`). Vikunja blocks webhook targets in private networks by default; if Lumina runs in your LAN, allow that in Vikunja's `outgoingrequests` settings.
+Setup in Vikunja: create a webhook **in the project's settings** (*Webhooks*), once for every project the widget shows. Webhooks created in your account settings only send reminder and overdue events, never `task.created`, `task.updated` or `task.deleted`. Choose the events you care about and set the target URL to `http://<lumina host>:8080/api/webhooks/vikunja/vikunja` (the last part is the name of the connection in `connections`). Vikunja blocks webhook targets in private networks by default; if Lumina runs in your LAN, allow that in Vikunja's `outgoingrequests` settings.
 
 Authentication is optional, but enforced as soon as it is configured. Set it in the connection (never in `settings`); if both are set, both must pass:
 
@@ -188,6 +188,8 @@ Authentication is optional, but enforced as soon as it is configured. Set it in 
 | `webhookUser`, `webhookPassword` | HTTP basic auth, both required together. Put the credentials into the target URL in Vikunja: `http://user:password@<lumina host>:8080/api/webhooks/vikunja/vikunja`. |
 
 Options that are present but empty are a configuration error (so an unset environment variable cannot silently switch the check off). Without any of these options every request is accepted, which is fine in a trusted LAN. Rejected requests are logged (connection name and reason, never the credentials).
+
+Troubleshooting: every request below `/api/webhooks/` leaves a log line. `webhook accepted` shows the `event` name and the number of `widgets` that fetch again (0 means no `vikunja.tasks` widget uses that connection). `webhook rejected` shows the `reason`: `unknown connection`, `unknown path`, `method not allowed`, `body too large`, `cannot read body`, `basic auth missing`, `basic auth wrong`, `signature missing` or `signature mismatch`. No line at all means the request did not reach Lumina.
 
 ```yaml
 connections:

@@ -130,6 +130,25 @@ func TestWebhookAuth(t *testing.T) {
 	if got := post(t, srv, "signed", []byte(`{"tampered":true}`), sig("s3cret")); got != http.StatusUnauthorized {
 		t.Fatalf("tampered body: status = %d, want 401", got)
 	}
+	// Wrong paths and methods are rejected, not answered by the SPA.
+	for _, c := range []struct {
+		method, path string
+		want         int
+	}{
+		{http.MethodPost, "/api/webhooks/vikunja", http.StatusNotFound},
+		{http.MethodPost, "/api/webhooks/vikunja/open/", http.StatusNotFound},
+		{http.MethodGet, "/api/webhooks/vikunja/open", http.StatusMethodNotAllowed},
+	} {
+		req, _ := http.NewRequest(c.method, srv.URL+c.path, nil)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != c.want {
+			t.Fatalf("%s %s: status = %d, want %d", c.method, c.path, resp.StatusCode, c.want)
+		}
+	}
 	// Basic auth challenge for clients that expect one.
 	req, _ := http.NewRequest(http.MethodPost, srv.URL+"/api/webhooks/vikunja/basic", strings.NewReader("{}"))
 	resp, err := http.DefaultClient.Do(req)
